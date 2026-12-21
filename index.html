@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartHome IoT Monitor – Live Sensor Dashboard</title>
+  <meta name="description" content="A simulated IoT dashboard with live sensor telemetry, threshold alerts, device commands, automation rules and statistical anomaly detection, built with JavaScript.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📡 SmartHome IoT Monitor</h1>
+    <p>A live dashboard for simulated home sensors: telemetry, alerts, device control, automation and anomaly detection.</p>
+    <div class="status-bar">
+      <span id="connDot" class="dot on"></span>
+      <span id="connText">Device <b>living-room-01</b> streaming</span>
+      <span class="muted">· Messages: <b id="msgCount">0</b></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Live sensor readings -->
+    <section class="sensors">
+      <div class="sensor" data-metric="temperature">
+        <div class="s-name">🌡️ Temperature</div>
+        <div class="s-value"><span id="v-temperature">--</span> °C</div>
+        <div class="badge" id="b-temperature">--</div>
+      </div>
+      <div class="sensor" data-metric="humidity">
+        <div class="s-name">💧 Humidity</div>
+        <div class="s-value"><span id="v-humidity">--</span> %</div>
+        <div class="badge" id="b-humidity">--</div>
+      </div>
+      <div class="sensor" data-metric="co2">
+        <div class="s-name">🫁 Air quality (CO₂)</div>
+        <div class="s-value"><span id="v-co2">--</span> ppm</div>
+        <div class="badge" id="b-co2">--</div>
+      </div>
+      <div class="sensor" data-metric="light">
+        <div class="s-name">💡 Light</div>
+        <div class="s-value"><span id="v-light">--</span> lux</div>
+        <div class="badge" id="b-light">--</div>
+      </div>
+    </section>
+
+    <!-- Chart -->
+    <section class="card">
+      <div class="row between">
+        <h2>Live chart: <span id="chartTitle">Temperature</span></h2>
+        <span class="muted">Click a sensor above to change the chart</span>
+      </div>
+      <canvas id="chart" width="860" height="260"></canvas>
+      <div class="legend">
+        <span><i style="background:#38bdf8"></i>Reading</span>
+        <span><i style="background:#fbbf24"></i>Warning limit</span>
+        <span><i style="background:#f87171"></i>Alert limit</span>
+        <span><i class="ring"></i>Anomaly detected</span>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <!-- Device control -->
+      <section class="card">
+        <h2>Device control</h2>
+        <p class="muted">These send commands to the device, and the sensors react.</p>
+        <label class="toggle"><input type="checkbox" id="fan"><span>🌀 Fan</span></label>
+        <label class="toggle"><input type="checkbox" id="windowOpen"><span>🪟 Window open</span></label>
+        <label class="toggle"><input type="checkbox" id="lights"><span>💡 Lights</span></label>
+        <label class="toggle auto"><input type="checkbox" id="autoMode" checked><span>🤖 Automation rules on</span></label>
+        <p class="muted small">Rules: fan on above 30 °C, window opens above 1000 ppm CO₂.</p>
+        <div class="row wrap">
+          <button id="pauseBtn">Pause stream</button>
+          <button id="spikeBtn" class="danger">Simulate sensor fault</button>
+          <button id="csvBtn" class="ghost">Export CSV</button>
+        </div>
+      </section>
+
+      <!-- Alerts -->
+      <section class="card">
+        <div class="row between">
+          <h2>Alerts</h2>
+          <button id="clearAlerts" class="ghost small-btn">Clear</button>
+        </div>
+        <ul id="alerts"><li class="muted">No alerts yet.</li></ul>
+      </section>
+    </div>
+
+    <!-- Telemetry messages -->
+    <section class="card">
+      <h2>Latest telemetry message (JSON)</h2>
+      <p class="muted">Every second the device sends a message like this to the cloud IoT hub: who sent it, when, the sensor readings and the state of each device.</p>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <footer>Built by Misbah Nawaz · HTML, CSS, JavaScript and the Canvas API</footer>
+  <script src="script.js"></script>
+</body>
+</html>
