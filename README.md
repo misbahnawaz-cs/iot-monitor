@@ -4,7 +4,7 @@
 
 SmartHome IoT Monitor is a web app built with HTML, CSS and JavaScript. It simulates a smart-home device that sends temperature, humidity, CO₂ and light readings every second as JSON messages, the way a real device sends telemetry to a cloud IoT hub. The dashboard shows the readings live, raises alerts, sends commands back to the device, and uses statistics to detect faulty sensor readings.
 
-🔗 **Live demo:** https://misbah-nawaz-cs.github.io/iot-monitor
+🔗 **Live demo:** https://misbahnawaz-cs.github.io/iot-monitor
 
 ![SmartHome IoT Monitor screenshot](screenshot.png)
 
